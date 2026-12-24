@@ -130,7 +130,7 @@ def main() -> int:
         parser.error("--delay は 0 以上、--timeout は 0 より大きい値にしてください")
 
     moras = args.only if args.only else build_mora_list()
-    if any(not mora or "/" in mora or "\\\\" in mora for mora in moras):
+    if any(not mora or "/" in mora or chr(92) in mora for mora in moras):
         parser.error("音の指定に空文字やパス区切り文字は使えません")
     moras = list(dict.fromkeys(moras))
     if args.list_only:

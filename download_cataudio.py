@@ -53,13 +53,12 @@ def read_manifest() -> dict:
         return {"service": API_URL, "files": {}}
 
 
-def write_manifest(data: dict, lock: threading.Lock) -> None:
-    with lock:
-        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-        temp = MANIFEST_PATH.with_suffix(".json.tmp")
-        temp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n",
-                        encoding="utf-8")
-        temp.replace(MANIFEST_PATH)
+def write_manifest(data: dict) -> None:
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    temp = MANIFEST_PATH.with_suffix(".json.tmp")
+    temp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+                    encoding="utf-8")
+    temp.replace(MANIFEST_PATH)
 
 
 class RequestPacer:
@@ -146,8 +145,8 @@ def main() -> int:
     parser.add_argument("--gender", choices=("female", "male"), default="female")
     parser.add_argument("--workers", type=int, default=2,
                         help="同時ダウンロード数 (既定: 2)")
-    parser.add_argument("--delay", type=float, default=1.0,
-                        help="全リクエスト共通の開始間隔・秒 (既定: 1.0)")
+    parser.add_argument("--delay", type=float, default=5.0,
+                        help="全リクエスト共通の開始間隔・秒 (既定: 5.0)")
     parser.add_argument("--timeout", type=float, default=15.0,
                         help="1リクエストのタイムアウト秒 (既定: 15)")
     parser.add_argument("--retries", type=int, default=3,

@@ -212,7 +212,7 @@ def main() -> int:
                 "updated_at": datetime.now(timezone.utc).isoformat(),
             }
             manifest["updated_at"] = datetime.now(timezone.utc).isoformat()
-            write_manifest(manifest, manifest_lock)
+            write_manifest(manifest)
         return mora, len(audio)
 
     executor = ThreadPoolExecutor(max_workers=args.workers)

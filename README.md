@@ -53,7 +53,7 @@ API が返す音声は MP3 なので、拡張子も `.mp3` です。WAV に偽�
 
 ### 並列数の変更
 
-`--heiretu` で同時ダウンロード数を指定できます（1〜4、既定値2）。旧オプションの `--workers` も互換性のため利用できます。
+`--heiretu` または `--workers` で同時ダウンロード数を指定できます（1以上・上限なし、既定値2）。
 
 ```powershell
 python .\\download_cataudio.py --heiretu 3

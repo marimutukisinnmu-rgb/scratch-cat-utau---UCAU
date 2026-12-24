@@ -143,8 +143,9 @@ def main() -> int:
         description="Scratch TTS から日本語かな音声を控えめな並列数で取得します。")
     parser.add_argument("--locale", default="ja-JP")
     parser.add_argument("--gender", choices=("female", "male"), default="female")
-    parser.add_argument("--workers", type=int, default=2,
-                        help="同時ダウンロード数 (既定: 2)")
+    parser.add_argument("--heiretu", "--workers", dest="workers",
+                        type=int, default=2,
+                        help="並列数・同時ダウンロード数 (既定: 2、1〜4)")
     parser.add_argument("--delay", type=float, default=5.0,
                         help="全リクエスト共通の開始間隔・秒 (既定: 5.0)")
     parser.add_argument("--timeout", type=float, default=15.0,
@@ -157,7 +158,7 @@ def main() -> int:
     args = parser.parse_args()
 
     if args.workers < 1 or args.workers > 4:
-        parser.error("--workers は 1〜4 にしてください (API負荷を抑えるため)")
+        parser.error("--heiretu は 1〜4 にしてください (API負荷を抑えるため)")
     if args.delay < 0 or args.timeout <= 0 or args.retries < 0:
         parser.error("--delay は0以上、--timeoutは0より大きく、--retriesは0以上にしてください")
 

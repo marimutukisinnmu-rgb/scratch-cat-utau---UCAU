@@ -145,7 +145,7 @@ def main() -> int:
     parser.add_argument("--gender", choices=("female", "male"), default="female")
     parser.add_argument("--heiretu", "--workers", dest="workers",
                         type=int, default=2,
-                        help="並列数・同時ダウンロード数 (既定: 2、1〜4)")
+                        help="並列数・同時ダウンロード数 (既定: 2、1以上・上限なし)")
     parser.add_argument("--delay", type=float, default=5.0,
                         help="全リクエスト共通の開始間隔・秒 (既定: 5.0)")
     parser.add_argument("--timeout", type=float, default=15.0,
@@ -157,8 +157,8 @@ def main() -> int:
     parser.add_argument("--only", nargs="+", metavar="MORA")
     args = parser.parse_args()
 
-    if args.workers < 1 or args.workers > 4:
-        parser.error("--heiretu は 1〜4 にしてください (API負荷を抑えるため)")
+    if args.workers < 1:
+        parser.error("--workers / --heiretu は1以上にしてください")
     if args.delay < 0 or args.timeout <= 0 or args.retries < 0:
         parser.error("--delay は0以上、--timeoutは0より大きく、--retriesは0以上にしてください")
 
